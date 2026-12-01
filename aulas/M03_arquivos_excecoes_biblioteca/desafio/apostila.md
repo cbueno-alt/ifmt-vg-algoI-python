@@ -1,18 +1,33 @@
-# Módulo 03 · Desafio — Agenda que não esquece: cadastro em JSON com backup
+# Desafio 3 — Agenda que não esquece: cadastro em JSON com backup
 
-> **Agora é com você.** Pegue o seu gerenciador de contatos do Desafio do Módulo 02 e faça ele **guardar tudo em arquivo**, sobreviver a arquivo estragado e não quebrar com entrada errada.
-> **Arquivos da entrega:** `main.py`, `contatos.py`, `armazenamento.py`, `entrada.py` e `README.md`, na pasta `desafio_m03` do **seu repositório** no GitHub ([como entregar](../../../modelo-aluno/COMO-ENTREGAR.md)).
+> **Entrega:** `main.py`, `contatos.py`, `armazenamento.py`, `entrada.py` e `README.md` na pasta `desafio_m03` do seu repositório no GitHub ([como entregar](../../../modelo-aluno/COMO-ENTREGAR.md)).
 
-## 1. O que construir
+## Enunciado
 
-O mesmo menu do Módulo 02 (cadastrar, listar, buscar, editar, excluir), mas agora:
+Parta da **sua agenda de contatos do Desafio 2** e faça três melhorias: ela passa a **guardar os contatos em arquivo**, a **se recuperar quando esse arquivo estraga** e a **não quebrar com entrada errada**.
 
-- os contatos ficam em `dados/contatos.json` e **voltam** quando você abre o programa de novo;
-- antes de gravar, o arquivo anterior vira `dados/contatos_backup.json`;
-- se o `contatos.json` estragar, o programa **avisa e recupera do backup**;
-- letra no menu, nome vazio ou e-mail sem `@` **não quebram** o programa: ele pergunta de novo.
+O menu continua o mesmo (cadastrar, listar, buscar, editar, excluir). O que muda:
 
-Exemplo, rodando duas vezes seguidas:
+1. **Os contatos não somem mais.** Eles ficam em `dados/contatos.json`. Ao abrir, o programa carrega esse arquivo; se ele ainda não existe, começa com a agenda vazia e avisa.
+2. **Tudo é salvo na hora.** Depois de cada cadastro, edição ou exclusão, a agenda é gravada no JSON.
+3. **Sempre há um backup.** Antes de gravar, o `contatos.json` atual é copiado para `dados/contatos_backup.json`.
+4. **Arquivo estragado não derruba o programa.** Se o `contatos.json` não puder ser lido, o programa avisa e recupera os contatos do backup. Se o backup também estiver estragado, começa vazio, com aviso.
+5. **Entrada errada não derruba o programa.** Letra ou número fora do menu, nome ou telefone vazio e e-mail sem `@` fazem o programa avisar e **perguntar de novo**.
+
+Em nenhum desses casos pode aparecer traceback na tela.
+
+O código fica dividido em quatro arquivos:
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `contatos.py` | as funções do Desafio 2, **sem mudar** |
+| `armazenamento.py` | `carregar()` e `salvar(agenda)`: JSON, backup e recuperação |
+| `entrada.py` | leituras validadas (opção do menu, nome, telefone, e-mail) |
+| `main.py` | o menu, juntando tudo |
+
+## Exemplo de funcionamento
+
+Primeira vez:
 
 ```
 === AGENDA PY ===
@@ -33,6 +48,8 @@ Opção: 0
 Até mais! 1 contato(s) guardado(s) em dados\contatos.json.
 ```
 
+Abrindo de novo, a Ana continua lá:
+
 ```
 === AGENDA PY ===
 1 contato(s) carregado(s) de dados\contatos.json.
@@ -41,7 +58,7 @@ Opção: 2
 1. Ana | 98888-2222 | ana@email.com
 ```
 
-E com o arquivo estragado:
+Com o `contatos.json` estragado:
 
 ```
 === AGENDA PY ===
@@ -49,75 +66,69 @@ Atenção: dados\contatos.json está estragado.
 Recuperei 1 contato(s) do backup.
 ```
 
-## 2. Requisitos obrigatórios
+## Requisitos
 
-| # | Requisito | Aula que ajuda |
-|---|---|---|
-| R1 | Ao iniciar, carrega `dados/contatos.json`; se não existir, começa vazia com aviso (`FileNotFoundError`) | 01, 03 e 05 |
-| R2 | Depois de **cada** alteração (cadastrar, editar, excluir), grava a agenda em JSON com `with`, `encoding="utf-8"` e `ensure_ascii=False` | 02, 03 e 07 |
-| R3 | Antes de gravar, copia o `contatos.json` atual (se estiver bom) para `contatos_backup.json` | 01 e 07 |
-| R4 | `contatos.json` estragado → avisa e recupera do backup; sem backup bom → começa vazia, com aviso | 04 e 05 |
-| R5 | Menu lido com uma função que repete até vir um inteiro de 0 a 5 | 05 |
-| R6 | Nome e telefone obrigatórios; e-mail vazio ou com `@` | 05 |
-| R7 | Caminhos com `pathlib` e relativos (`Path("dados") / "contatos.json"`), sem `C:\...` | 07 |
-| R8 | Código dividido: `contatos.py` (do M02, **sem mudar**), `armazenamento.py`, `entrada.py` e `main.py`, com docstrings | M02 |
-| R9 | `README.md`: como rodar, o que cada arquivo tem, **uma tabela de como cada erro é tratado** e como testar a recuperação | M02 · 07 |
+| # | O programa precisa… |
+|---|---|
+| R1 | carregar `dados/contatos.json` ao iniciar; se não existir, começar vazio com aviso |
+| R2 | gravar a agenda em JSON depois de **cada** alteração, com `with`, `encoding="utf-8"` e `ensure_ascii=False` |
+| R3 | copiar o `contatos.json` atual (se estiver bom) para `contatos_backup.json` antes de gravar |
+| R4 | recuperar do backup quando o `contatos.json` estiver estragado; sem backup bom, começar vazio com aviso |
+| R5 | repetir a pergunta do menu até vir um inteiro de 0 a 5 |
+| R6 | exigir nome e telefone; aceitar e-mail vazio ou com `@` |
+| R7 | usar caminhos com `pathlib`, relativos à pasta do programa (`Path("dados") / "contatos.json"`), nunca `C:\...` |
+| R8 | dividir o código nos quatro arquivos da tabela acima, com docstrings |
+| R9 | ter um `README.md` com: como rodar, o que cada arquivo tem, **uma tabela de como cada erro é tratado** e como testar a recuperação |
 
-## 3. Regras do jogo
+## Regras
 
-- Use o que vimos até o Módulo 03. Nada de banco de dados ou classes: isso vem depois.
-- Trate **só os erros que você sabe resolver**, cada um com o seu `except`. Nada de `except:` sozinho, que esconde bugs (Aula 04).
-- Pode pedir ajuda para entender um erro. Não pode copiar a solução pronta de ninguém (nem de IA).
+- Nada de banco de dados ou classes.
+- Trate **só os erros que você sabe resolver**, cada um com o seu `except`. Nada de `except:` sozinho, que esconde bugs.
+- Pode pedir ajuda para entender um erro. Não pode copiar solução pronta (nem de colega, nem de IA).
 
-## 4. Por onde começar
+## Dicas para começar
 
-1. Copie o seu `desafio_m02` para `desafio_m03`. Rode e confira que tudo ainda funciona.
-2. Crie `armazenamento.py` com `salvar(agenda)` e chame depois do cadastrar. Rode e abra o `contatos.json` para ver.
-3. Faça `carregar()` e use no começo do `main()`. Feche, abra de novo: os contatos voltaram?
-4. Trate o `FileNotFoundError` (apague a pasta `dados` e rode).
+1. Copie o seu `desafio_m02` para `desafio_m03` e confira que tudo ainda funciona.
+2. Crie `salvar(agenda)` e chame depois do cadastrar. Abra o `contatos.json` para ver.
+3. Crie `carregar()` e use no começo do `main()`. Feche e abra: os contatos voltaram?
+4. Trate o arquivo inexistente (apague a pasta `dados` e rode).
 5. Faça o backup no `salvar` e a recuperação no `carregar`. Estrague o arquivo de propósito para testar.
-6. Crie `entrada.py` com as leituras validadas e troque os `input` do `main.py`.
-7. README.
-
-**Ferramentas que vão ajudar:**
+6. Crie `entrada.py` e troque os `input` do `main.py`.
 
 | Preciso de… | Use |
 |---|---|
-| saber se o JSON está estragado | `json.load` lança `json.JSONDecodeError`, que **é um tipo de `ValueError`**: `except ValueError:` pega |
+| saber se o JSON está estragado | `json.load` lança `json.JSONDecodeError`, que é um `ValueError` |
 | copiar um arquivo | `destino.write_text(origem.read_text(encoding="utf-8"), encoding="utf-8")` |
 | criar a pasta se não existir | `Path("dados").mkdir(exist_ok=True)` |
 | ver se o arquivo existe | `caminho.exists()` |
-| repetir até a entrada ficar boa | `while True` + `try`/`except ValueError` + `return` (a `ler_nota` da Aula 05) |
+| repetir até a entrada ficar boa | `while True` + `try`/`except ValueError` + `return` |
 | ignorar espaços nas pontas | `texto.strip()` |
-| rodar algo só se não deu erro | o bloco `else` do `try` (Aula 04) |
 
-## 5. Teste antes de entregar
+## Teste antes de entregar
 
 - [ ] apague a pasta `dados` e rode → "agenda vazia", sem traceback
-- [ ] cadastre Ana, saia, rode de novo → Ana continua lá
+- [ ] cadastre Ana, saia e rode de novo → Ana continua lá
 - [ ] cadastre Bia → existe `contatos_backup.json` só com a Ana
 - [ ] escreva `quebrado` dentro do `contatos.json` e rode → aviso + Ana recuperada do backup
 - [ ] estrague também o backup → aviso + agenda vazia, sem traceback
-- [ ] digite `abc` e `9` no menu → pede de novo
-- [ ] nome só com espaços → pede de novo; e-mail `ana.email` → pede de novo
-- [ ] cadastre `José` e abra o JSON: o acento aparece certo (não `\u00e9`)
-- [ ] copie a pasta `desafio_m03` para outro lugar (ou outro PC) e rode de dentro dela: funciona sem mudar nada
+- [ ] digite `abc` e `9` no menu → pergunta de novo
+- [ ] nome só com espaços → pergunta de novo; e-mail `ana.email` → pergunta de novo
+- [ ] cadastre `José` e abra o JSON → o acento aparece certo (não `\u00e9`)
+- [ ] copie a pasta `desafio_m03` para outro lugar e rode de dentro dela → funciona sem mudar nada
 
-## 6. Desafios extras (opcionais)
+## Extras (opcionais)
 
-- **Histórico de backups:** em vez de um só, guarde `dados/backups/contatos_2026-11-16_20-30-05.json` (use `datetime.now().strftime(...)`, Aula 06) e mantenha só os 5 mais recentes.
-- **Exportar para CSV:** uma opção 6 que gera `dados/contatos.csv` para abrir no Excel (veja `csv.DictWriter`).
-- **Estatísticas:** com `Counter`, os domínios de e-mail mais usados (`gmail.com`, `hotmail.com`…).
-- **Restaurar:** uma opção 7 que troca o `contatos.json` pelo backup, pedindo confirmação.
+- **Histórico de backups:** guarde `dados/backups/contatos_2026-11-16_20-30-05.json` (com `datetime.now().strftime(...)`) e mantenha só os 5 mais recentes.
+- **Exportar para CSV:** opção 6 que gera `dados/contatos.csv` para abrir no Excel (`csv.DictWriter`).
+- **Estatísticas:** com `Counter`, os domínios de e-mail mais usados.
+- **Restaurar:** opção 7 que troca o `contatos.json` pelo backup, pedindo confirmação.
 
-## 7. Como vai ser avaliado
+## Avaliação
 
 | Critério | Peso |
 |---|---|
 | Persistência e backup funcionando (R1 a R4) | 4 |
-| Entradas validadas, sem nenhum traceback nos testes da seção 5 (R5, R6) | 3 |
+| Entradas validadas, sem nenhum traceback nos testes acima (R5, R6) | 3 |
 | Organização e caminhos portáveis (R7, R8) | 1 |
 | README com a tabela de erros (R9) | 2 |
-| Desafios extras | até +1 |
-
-Com isso você cumpre os critérios do módulo: **lê e grava dados com segurança básica**, **trata erros de modo explícito** e **usa `with` sabendo por que o arquivo é fechado**.
+| Extras | até +1 |

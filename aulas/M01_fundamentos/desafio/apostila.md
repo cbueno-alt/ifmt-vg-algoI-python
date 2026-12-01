@@ -1,13 +1,23 @@
-# Módulo 01 · Desafio — Calculadora de terminal
+# Desafio 1 — Calculadora de terminal
 
-> **Agora é com você.** Nada de código pronto: você vai construir sozinho um programa usando só o que viu nas Aulas 01 a 07.
-> **Arquivos da entrega:** `calculadora.py` e `README.md`, na pasta `desafio_m01` do **seu repositório** no GitHub ([como entregar](../../../modelo-aluno/COMO-ENTREGAR.md)).
+> **Entrega:** `calculadora.py` e `README.md` na pasta `desafio_m01` do seu repositório no GitHub ([como entregar](../../../modelo-aluno/COMO-ENTREGAR.md)).
 
-## 1. O que construir
+## Enunciado
 
-Uma calculadora que roda no terminal, mostra um menu, faz a conta escolhida e **volta para o menu**, até a pessoa escolher sair.
+Escreva um programa de terminal que funcione como uma **calculadora com menu**.
 
-Exemplo de como ela deve funcionar (o que está depois de `Opção:` e dos números foi digitado pelo usuário):
+Ao abrir, o programa mostra um menu com seis operações: **somar, subtrair, multiplicar, dividir, potência e resto**, e a opção **0 para sair**. A pessoa escolhe uma operação, digita dois números e vê o resultado com **duas casas decimais**. Depois de cada conta o menu aparece de novo, até a pessoa escolher sair.
+
+O programa não pode quebrar nem aceitar o que não faz sentido:
+
+- uma opção que não existe (por exemplo, `9`) mostra um aviso e volta ao menu **sem pedir os números**;
+- divisão ou resto por zero mostra um aviso e volta ao menu.
+
+Ao sair, o programa diz **quantas contas foram feitas**.
+
+## Exemplo de funcionamento
+
+O que aparece depois de `Opção:` e dos `:` foi digitado pela pessoa.
 
 ```
 === CALCULADORA PY ===
@@ -33,43 +43,37 @@ Opção: 0
 Contas feitas: 1. Até a próxima!
 ```
 
-O visual pode ser do seu jeito. O **comportamento** tem que ser este.
+Os textos e o visual podem ser do seu jeito. O **comportamento** tem que ser este.
 
-## 2. Requisitos obrigatórios
+## Requisitos
 
-| # | Requisito | Aula que ajuda |
-|---|---|---|
-| R1 | Menu com 6 operações: somar, subtrair, multiplicar, dividir, potência e resto | 03 |
-| R2 | O menu volta depois de cada conta; só termina com a opção `0` | 06 |
-| R3 | Opção que não existe → aviso, e volta ao menu **sem pedir números** | 05 e 06 |
-| R4 | Divisão ou resto por zero → aviso, sem o programa quebrar | 05 |
-| R5 | Números com casas decimais (`8.5` funciona) e resultado com **duas casas** | 02 e 04 |
-| R6 | Ao sair, mostra quantas contas foram feitas | 02 e 06 |
-| R7 | `README.md` com: como rodar, o que o programa faz, uma limitação e **um bug que você encontrou** e como achou | 07 |
+| # | O programa precisa… |
+|---|---|
+| R1 | oferecer as 6 operações: somar, subtrair, multiplicar, dividir, potência e resto |
+| R2 | voltar ao menu depois de cada conta e só terminar com a opção `0` |
+| R3 | avisar quando a opção não existe e voltar ao menu sem pedir números |
+| R4 | avisar na divisão ou no resto por zero, sem quebrar |
+| R5 | aceitar números com casas decimais (`8.5`) e mostrar o resultado com duas casas |
+| R6 | mostrar, ao sair, quantas contas foram feitas |
+| R7 | ter um `README.md` com: como rodar, o que o programa faz, uma limitação e **um bug que você encontrou** e como achou |
 
-## 3. Regras do jogo
+## Regras
 
-- Use **só o que vimos no módulo**: variáveis, `input`, `print`, f-strings, operadores, `if/elif/else`, `while`, `for`, `break` e `continue`.
-- Não use funções (`def`), listas nem `try`: isso vem nos próximos módulos.
-- Se a pessoa digitar texto no lugar de um número, o programa vai quebrar com `ValueError`. **Por enquanto, tudo bem**: escreva isso no README como limitação. Você resolve no Módulo 03.
-- Pode pedir ajuda para entender um erro. Não pode copiar a solução pronta de ninguém (nem de IA): o objetivo é **você** treinar.
+- Use apenas variáveis, `input`, `print`, f-strings, operadores, `if/elif/else`, `while`, `for`, `break` e `continue`. Nada de `def`, listas ou `try`.
+- Se a pessoa digitar texto no lugar de um número, o programa quebra com `ValueError`. **Neste desafio isso é aceitável**: registre no README como limitação.
+- Pode pedir ajuda para entender um erro. Não pode copiar solução pronta (nem de colega, nem de IA).
 
-## 4. Por onde começar
+## Dicas para começar
 
-1. Faça o menu aparecer e ler a opção. Rode.
-2. Coloque o menu dentro de um `while True:` e saia com `break` quando a opção for `"0"`. Rode.
-3. Faça **uma** operação (somar) funcionar do começo ao fim. Rode.
-4. Acrescente as outras com `elif`, uma de cada vez, rodando a cada uma.
-5. Trate a opção inválida e a divisão por zero. Dica: `continue` volta para o começo do laço.
-6. Crie a variável que conta as contas e mostre no final.
-7. Escreva o README.
+1. Faça o menu aparecer e ler a opção.
+2. Coloque o menu dentro de um `while True:` e saia com `break` na opção `"0"`.
+3. Faça **uma** operação funcionar do começo ao fim; depois acrescente as outras com `elif`.
+4. Trate a opção inválida e a divisão por zero (`continue` volta ao começo do laço).
+5. Conte as contas e mostre o total no final.
 
-> **Lembre:** `input()` sempre devolve texto. Compare a opção com `"1"` (texto), não com `1`.
-> **Travou?** Leia o traceback de baixo para cima, ou coloque um `breakpoint()` e use `p opcao` para ver o que está chegando.
+> `input()` sempre devolve texto: compare a opção com `"1"`, não com `1`.
 
-## 5. Teste antes de entregar
-
-Rode e confira cada linha:
+## Teste antes de entregar
 
 - [ ] `8` + `2` dá `10.00`
 - [ ] `2` potência `10` dá `1024.00`
@@ -79,20 +83,18 @@ Rode e confira cada linha:
 - [ ] `7` dividido por `0` mostra o aviso e o menu volta
 - [ ] a opção `0` encerra e mostra o total de contas
 
-## 6. Desafios extras (opcionais)
+## Extras (opcionais)
 
-- **Memória:** se a pessoa digitar `m` no lugar do primeiro número, use o resultado da última conta.
-- **Três strikes:** depois de 3 opções inválidas **seguidas**, o programa encerra com uma mensagem.
-- **Tabuada:** uma opção 7 que pede um número e mostra a tabuada dele com `for`.
-- **Média da turma:** uma opção 8 que pergunta quantas notas são, lê todas com `for` e mostra a média.
+- **Memória:** digitar `m` no lugar do primeiro número usa o resultado da última conta.
+- **Três strikes:** 3 opções inválidas seguidas encerram o programa com uma mensagem.
+- **Tabuada:** opção 7 pede um número e mostra a tabuada dele com `for`.
+- **Média da turma:** opção 8 pergunta quantas notas são, lê todas e mostra a média.
 
-## 7. Como vai ser avaliado
+## Avaliação
 
 | Critério | Peso |
 |---|---|
-| Os requisitos R1 a R6 funcionam (testes da seção 5) | 6 |
+| R1 a R6 funcionam (lista de testes acima) | 6 |
 | Código legível: nomes claros, indentação certa, sem repetição à toa | 2 |
 | README completo, com o bug encontrado (R7) | 2 |
-| Desafios extras | até +1 |
-
-Ao terminar, você terá cumprido os critérios do módulo: **executa scripts sozinho**, **resolve problemas com decisões e laços** e **depura erros básicos**.
+| Extras | até +1 |
